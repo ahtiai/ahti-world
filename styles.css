@@ -26,6 +26,64 @@ body {
   font-family: "Figtree", sans-serif;
 }
 
+.sound-toggle {
+  position: fixed;
+  z-index: 10;
+  top: clamp(.85rem, 2vw, 1.5rem);
+  right: clamp(.85rem, 2vw, 1.5rem);
+  display: grid;
+  width: clamp(2.75rem, 4vw, 3.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+
+.sound-toggle:hover {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+.sound-toggle:focus-visible {
+  outline: 4px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.sound-toggle svg {
+  width: 56%;
+  overflow: visible;
+  fill: currentcolor;
+}
+
+.sound-toggle__waves,
+.sound-toggle__slash {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.sound-toggle__slash {
+  opacity: 0;
+}
+
+.sound-toggle[data-state="muted"] .sound-toggle__waves,
+.sound-toggle[data-state="stopped"] .sound-toggle__waves {
+  opacity: 0;
+}
+
+.sound-toggle[data-state="muted"] .sound-toggle__slash,
+.sound-toggle[data-state="stopped"] .sound-toggle__slash {
+  opacity: 1;
+}
+
 .ahti-world {
   position: relative;
   isolation: isolate;
@@ -363,7 +421,8 @@ a.product:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ahti-world *,
   .ahti-world::before,
-  a.product {
+  a.product,
+  .sound-toggle {
     animation: none !important;
     transition: none !important;
   }

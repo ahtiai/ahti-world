@@ -28,10 +28,20 @@ test('places the manifesto between the ray stage and services', async () => {
 test('links only the two live products', async () => {
   const html = await readProjectFile('index.html');
 
-  assert.match(html, /<a class="product" href="https:\/\/www\.ahti\.at">/);
-  assert.match(html, /<a class="product" href="https:\/\/www\.lfgo\.at">/);
+  assert.match(html, /<a class="product" href="https:\/\/www\.ahti\.at" target="_blank" rel="noopener noreferrer">/);
+  assert.match(html, /<a class="product" href="https:\/\/www\.lfgo\.at" target="_blank" rel="noopener noreferrer">/);
   assert.match(html, /<div class="product product--soon">/);
   assert.doesNotMatch(html, /<a class="product product--soon"/);
+});
+
+test('ships one-shot page audio with an accessible sound control', async () => {
+  const html = await readProjectFile('index.html');
+
+  assert.match(html, /<audio[^>]+src="\.\/assets\/game-show-grind\.mp3"[^>]+autoplay/);
+  assert.doesNotMatch(html, /<audio[^>]+loop/);
+  assert.match(html, /<button[^>]+class="sound-toggle"[^>]+aria-label="Mute sound"/);
+  assert.match(html, /<script type="module" src="\.\/audio\.js"><\/script>/);
+  await access(projectFile('assets/game-show-grind.mp3'));
 });
 
 test('renders the approved wordmark structure and twelve echoes', async () => {
