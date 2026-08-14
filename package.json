@@ -1,0 +1,8 @@
+{
+  "name": "ahti-world",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "check": "npm test"
+  }
+}
