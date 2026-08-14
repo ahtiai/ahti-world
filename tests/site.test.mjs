@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const projectFile = (path) => new URL(`../${path}`, import.meta.url);
@@ -54,4 +54,9 @@ test('keeps the page responsive and motion-safe', async () => {
   assert.match(css, /overflow-x:\s*clip/);
   assert.match(css, /@media\s*\(max-width:\s*520px\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+});
+
+test('ships both product marks with the site', async () => {
+  await access(projectFile('assets/ahti.png'));
+  await access(projectFile('assets/lfgoat.png'));
 });
