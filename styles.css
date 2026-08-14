@@ -6,7 +6,6 @@
   --paper: #fffdf4;
   --pink: #f59bff;
   --sky: #d9edff;
-  --header-height: 4.5rem;
 }
 
 * {
@@ -27,44 +26,12 @@ body {
   font-family: "Figtree", sans-serif;
 }
 
-.site-header {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  height: var(--header-height);
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
-  border-bottom: 2px solid var(--ink);
-  background: var(--paper);
-}
-
-.site-header p {
-  margin: 0;
-  font-size: clamp(.7rem, 1vw, .82rem);
-  font-weight: 900;
-  letter-spacing: .14em;
-}
-
-.site-header__mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 2px 2px 0 var(--ink);
-  font-size: .65rem;
-  font-weight: 900;
-  letter-spacing: -.08em;
-}
-
 .ahti-world {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: calc(100svh - var(--header-height));
+  height: 70svh;
+  max-height: 70svh;
   place-items: center;
   overflow: hidden;
   color: var(--paper);
@@ -119,6 +86,7 @@ body {
   white-space: nowrap;
   -webkit-text-stroke: clamp(1px, .16vw, 3px) rgb(245 155 255 / 76%);
   animation: mirror-sweep 4s linear infinite;
+  will-change: transform;
 }
 
 .ahti-world__echo span:nth-child(2) {
@@ -161,6 +129,7 @@ body {
   filter: drop-shadow(.02em .03em 0 var(--deep-blue));
   transform-origin: center;
   animation: globe-turn 13s linear 850ms infinite;
+  will-change: transform;
 }
 
 .ahti-world__texture {
@@ -175,19 +144,25 @@ body {
   pointer-events: none;
 }
 
-.ahti-world:hover *,
-.ahti-world:focus-visible * {
-  animation-play-state: paused !important;
+.manifesto {
+  display: grid;
+  height: 15svh;
+  place-items: center;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  border-block: 2px solid var(--ink);
+  background: var(--paper);
+  text-align: center;
 }
 
-.ahti-world:focus-visible {
-  outline: 3px solid var(--paper);
-  outline-offset: -7px;
+.manifesto p {
+  margin: 0;
+  font-size: clamp(.8rem, 1.4vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: .16em;
 }
 
 .products {
   padding-inline: clamp(1.25rem, 5vw, 5rem);
-  border-top: 2px solid var(--ink);
 }
 
 .product {
@@ -272,13 +247,6 @@ a.product:focus-visible {
   line-height: 1;
 }
 
-.product__monogram {
-  font-size: clamp(1.2rem, 3vw, 2.2rem);
-  font-weight: 900;
-  letter-spacing: -.08em;
-  transform: rotate(-8deg);
-}
-
 .product__status {
   color: #62665f;
 }
@@ -354,14 +322,6 @@ a.product:focus-visible {
 }
 
 @media (max-width: 520px) {
-  :root {
-    --header-height: 3.75rem;
-  }
-
-  .site-header {
-    padding-inline: 1rem;
-  }
-
   .ahti-world__wordmark,
   .ahti-world__echo {
     width: 94vw;

@@ -13,6 +13,18 @@ test('serves the approved title and minimal manifesto', async () => {
   assert.match(html, />HUMAN FIRST\. ALWAYS\.</);
 });
 
+test('places the manifesto between the ray stage and services', async () => {
+  const html = await readProjectFile('index.html');
+  const rays = html.indexOf('class="ahti-world"');
+  const manifesto = html.indexOf('class="manifesto"');
+  const products = html.indexOf('class="products"');
+
+  assert.ok(rays > -1, 'ray stage is present');
+  assert.ok(manifesto > rays, 'manifesto follows the ray stage');
+  assert.ok(products > manifesto, 'services follow the manifesto');
+  assert.doesNotMatch(html, /class="site-header/);
+});
+
 test('links only the two live products', async () => {
   const html = await readProjectFile('index.html');
 
@@ -36,6 +48,7 @@ test('references local product marks and the site stylesheet', async () => {
   assert.match(html, /href="\.\/styles\.css"/);
   assert.match(html, /src="\.\/assets\/ahti\.png"/);
   assert.match(html, /src="\.\/assets\/lfgoat\.png"/);
+  assert.match(html, /src="\.\/assets\/vibinglites\.png"/);
   assert.doesNotMatch(html, /<img[^>]+src="https?:/);
 });
 
@@ -45,7 +58,15 @@ test('uses the approved type roles and mirror-sweep motion', async () => {
   assert.match(css, /font-family:\s*"Figtree"/);
   assert.match(css, /font-family:\s*"Kalam"/);
   assert.match(css, /@keyframes mirror-sweep/);
-  assert.match(css, /animation-play-state:\s*paused\s*!important/);
+  assert.doesNotMatch(css, /animation-play-state:\s*paused/);
+});
+
+test('caps the ray and manifesto sections within the first viewport', async () => {
+  const css = await readProjectFile('styles.css');
+
+  assert.match(css, /\.ahti-world\s*\{[^}]*height:\s*70svh/s);
+  assert.match(css, /\.ahti-world\s*\{[^}]*max-height:\s*70svh/s);
+  assert.match(css, /\.manifesto\s*\{[^}]*height:\s*15svh/s);
 });
 
 test('keeps the page responsive and motion-safe', async () => {
@@ -56,7 +77,8 @@ test('keeps the page responsive and motion-safe', async () => {
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 });
 
-test('ships both product marks with the site', async () => {
+test('ships all product marks with the site', async () => {
   await access(projectFile('assets/ahti.png'));
   await access(projectFile('assets/lfgoat.png'));
+  await access(projectFile('assets/vibinglites.png'));
 });
