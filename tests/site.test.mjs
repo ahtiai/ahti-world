@@ -38,3 +38,20 @@ test('references local product marks and the site stylesheet', async () => {
   assert.match(html, /src="\.\/assets\/lfgoat\.png"/);
   assert.doesNotMatch(html, /<img[^>]+src="https?:/);
 });
+
+test('uses the approved type roles and mirror-sweep motion', async () => {
+  const css = await readProjectFile('styles.css');
+
+  assert.match(css, /font-family:\s*"Figtree"/);
+  assert.match(css, /font-family:\s*"Kalam"/);
+  assert.match(css, /@keyframes mirror-sweep/);
+  assert.match(css, /animation-play-state:\s*paused\s*!important/);
+});
+
+test('keeps the page responsive and motion-safe', async () => {
+  const css = await readProjectFile('styles.css');
+
+  assert.match(css, /overflow-x:\s*clip/);
+  assert.match(css, /@media\s*\(max-width:\s*520px\)/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+});
