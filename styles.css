@@ -309,6 +309,69 @@ a.product:focus-visible {
   color: #62665f;
 }
 
+.product:last-child {
+  border-bottom: 0;
+}
+
+.site-footer {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 5vw, 5rem);
+  border-top: 2px solid var(--ink);
+  color: #62665f;
+  background: var(--paper);
+}
+
+.site-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1.5rem;
+  margin: 0;
+  font-size: clamp(.72rem, 1vw, .84rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.footer-company {
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: help;
+}
+
+.footer-company__full,
+.footer-location__reveal {
+  display: none;
+}
+
+.footer-company:is(:hover, :focus-visible) .footer-company__short {
+  display: none;
+}
+
+.footer-company:is(:hover, :focus-visible) .footer-company__full {
+  display: inline;
+}
+
+.footer-location {
+  border-radius: 2px;
+  color: inherit;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.footer-location:is(:hover, :focus-visible) .footer-location__default {
+  display: none;
+}
+
+.footer-location:is(:hover, :focus-visible) .footer-location__reveal {
+  display: inline;
+}
+
+.footer-company:focus-visible,
+.footer-location:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
 @keyframes mirror-sweep {
   0%,
   100% {

@@ -34,6 +34,31 @@ test('links only the two live products', async () => {
   assert.doesNotMatch(html, /<a class="product product--soon"/);
 });
 
+test('ends with the interactive copyright and value-delivered footer', async () => {
+  const html = await readProjectFile('index.html');
+  const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1];
+
+  assert.ok(footer, 'footer is present');
+  assert.match(footer, /<abbr[^>]+aria-label="Always Human-first Technological Improvement"[^>]+tabindex="0"/);
+  assert.match(footer, /class="footer-company__short"[^>]*>Ahti</);
+  assert.match(footer, /class="footer-company__full"[^>]*>Always Human-first Technological Improvement</);
+  assert.match(footer, /Value delivered by 🧠 and 🤖 from/);
+  assert.match(footer, /<a class="footer-location" href="https:\/\/yle\.fi\/a\/20-83945" target="_blank" rel="noopener noreferrer"[^>]*>/);
+  assert.match(footer, /class="footer-location__default"[^>]*>Wien 🇦🇹</);
+  assert.match(footer, /class="footer-location__reveal"[^>]*>Athens of 🇫🇮</);
+  assert.equal((footer.match(/<a\b/g) ?? []).length, 1);
+  assert.doesNotMatch(footer, /<nav\b/);
+});
+
+test('reveals both footer alternatives on hover and keyboard focus', async () => {
+  const css = await readProjectFile('styles.css');
+
+  assert.match(css, /\.footer-company:is\(:hover, :focus-visible\) \.footer-company__short/);
+  assert.match(css, /\.footer-company:is\(:hover, :focus-visible\) \.footer-company__full/);
+  assert.match(css, /\.footer-location:is\(:hover, :focus-visible\) \.footer-location__default/);
+  assert.match(css, /\.footer-location:is\(:hover, :focus-visible\) \.footer-location__reveal/);
+});
+
 test('ships one-shot page audio with an accessible sound control', async () => {
   const html = await readProjectFile('index.html');
 
