@@ -343,13 +343,11 @@ a.product:focus-visible {
 @keyframes wordmark-in {
   from {
     opacity: 0;
-    filter: blur(10px);
     transform: scale(.88) translateY(4vh);
   }
 
   to {
     opacity: 1;
-    filter: drop-shadow(.025em .035em 0 var(--deep-blue));
     transform: scale(1) translateY(0);
   }
 }

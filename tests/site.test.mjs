@@ -69,6 +69,7 @@ test('uses the approved type roles and mirror-sweep motion', async () => {
   assert.match(css, /font-family:\s*"Kalam"/);
   assert.match(css, /@keyframes mirror-sweep/);
   assert.doesNotMatch(css, /animation-play-state:\s*paused/);
+  assert.doesNotMatch(css, /filter:\s*blur\(/);
 });
 
 test('caps the ray and manifesto sections within the first viewport', async () => {
