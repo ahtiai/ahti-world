@@ -25,12 +25,18 @@ test('places the manifesto between the ray stage and services', async () => {
   assert.doesNotMatch(html, /class="site-header/);
 });
 
-test('links only the two live products', async () => {
+test('links the three live products in order before the coming-soon row', async () => {
   const html = await readProjectFile('index.html');
+  const ahti = html.indexOf('<a class="product" href="https://www.ahti.at" target="_blank" rel="noopener noreferrer">');
+  const lfgoat = html.indexOf('<a class="product" href="https://www.lfgo.at" target="_blank" rel="noopener noreferrer">');
+  const marbles = html.indexOf('<a class="product" href="https://www.8billionmarbles.me" target="_blank" rel="noopener noreferrer">');
+  const soon = html.indexOf('<div class="product product--soon">');
 
-  assert.match(html, /<a class="product" href="https:\/\/www\.ahti\.at" target="_blank" rel="noopener noreferrer">/);
-  assert.match(html, /<a class="product" href="https:\/\/www\.lfgo\.at" target="_blank" rel="noopener noreferrer">/);
-  assert.match(html, /<div class="product product--soon">/);
+  assert.ok(ahti > -1, 'Ahti link is present');
+  assert.ok(lfgoat > ahti, 'Let\'s f*cking G.O.A.T. is the second row');
+  assert.ok(marbles > lfgoat, '8 Billion Marbles is the third row');
+  assert.ok(soon > marbles, 'Vibinglit.es follows the live products');
+  assert.match(html, /<strong>8 Billion Marbles<\/strong><small>8billionmarbles\.me<\/small>/);
   assert.doesNotMatch(html, /<a class="product product--soon"/);
 });
 
@@ -83,6 +89,7 @@ test('references local product marks and the site stylesheet', async () => {
   assert.match(html, /href="\.\/styles\.css"/);
   assert.match(html, /src="\.\/assets\/ahti\.png"/);
   assert.match(html, /src="\.\/assets\/lfgoat\.png"/);
+  assert.match(html, /src="\.\/assets\/8billionmarbles\.png"/);
   assert.match(html, /src="\.\/assets\/vibinglites\.png"/);
   assert.doesNotMatch(html, /<img[^>]+src="https?:/);
 });
@@ -116,5 +123,6 @@ test('keeps the page responsive and motion-safe', async () => {
 test('ships all product marks with the site', async () => {
   await access(projectFile('assets/ahti.png'));
   await access(projectFile('assets/lfgoat.png'));
+  await access(projectFile('assets/8billionmarbles.png'));
   await access(projectFile('assets/vibinglites.png'));
 });
