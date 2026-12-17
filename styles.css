@@ -3,6 +3,7 @@
   --deep-blue: #09004c;
   --ink: #101912;
   --lime: #bcf53c;
+  --mint: #c9f2e3;
   --paper: #fffdf4;
   --pink: #f59bff;
   --sand: #f6e7cb;
@@ -269,6 +270,10 @@ a.product:focus-visible {
   background: var(--sand);
 }
 
+.product__mark--mint {
+  background: var(--mint);
+}
+
 .product__mark--blue {
   background: var(--sky);
 }
@@ -293,7 +298,8 @@ a.product:focus-visible {
 }
 
 .product:nth-child(2) .product__copy strong,
-.product:nth-child(3) .product__copy strong {
+.product:nth-child(3) .product__copy strong,
+.product:nth-child(4) .product__copy strong {
   font-size: clamp(2rem, 5.6vw, 5.5rem);
 }
 
@@ -477,7 +483,8 @@ a.product:focus-visible {
   }
 
   .product:nth-child(2) .product__copy strong,
-  .product:nth-child(3) .product__copy strong {
+  .product:nth-child(3) .product__copy strong,
+  .product:nth-child(4) .product__copy strong {
     font-size: clamp(1.7rem, 8.5vw, 3rem);
   }
 
